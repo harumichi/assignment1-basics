@@ -1,7 +1,10 @@
 import importlib.metadata
 import logging
 
-__version__ = importlib.metadata.version("cs336_basics")
+try:
+    __version__ = importlib.metadata.version("cs336_basics")
+except importlib.metadata.PackageNotFoundError:
+    pass
 
 # シンプルなロギング初期化: 既存ハンドラが無ければ basicConfig、あればレベルを INFO まで引き下げ。
 _root = logging.getLogger()
